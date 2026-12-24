@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  --bg: #101214;
+  --panel: #1b1e22;
+  --key: #2a2f35;
+  --line: #3a4047;
+  --text: #eceff1;
+  --muted: #a3abb3;
+  --accent: #ffb454;
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; overscroll-behavior: none; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--key); white-space: nowrap; cursor: pointer; touch-action: manipulation;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+button:active { background: var(--line); }
+button[aria-pressed="true"], button[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: #1a1205; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+
+#login { max-width: 340px; margin: 0 auto; padding: 18vh 20px 20px; display: grid; gap: 12px; }
+#login h1 { margin: 0 0 12px; font-size: 26px; }
+#login button { background: var(--accent); border-color: var(--accent); color: #1a1205; font-weight: 600; }
+#login-error { margin: 0; color: #ff8f8f; }
+#login-error:empty { display: none; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* top and height follow the part of the page the phone keyboard leaves free */
+#app { position: fixed; left: 0; right: 0; top: var(--top, 0); height: var(--height, 100%); display: flex; flex-direction: column; }
+#stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#cursor { position: absolute; left: 0; top: 0; width: 16px; height: 22px; pointer-events: none; overflow: visible; }
+#cursor path { fill: #fff; stroke: #000; stroke-width: 1.4; stroke-linejoin: round; }
+#cursor.held path { fill: var(--accent); }
+#status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; padding: 10px 16px; border-radius: 8px; background: var(--panel); pointer-events: none; text-align: center; }
+#status:empty { display: none; }
+
+#bar {
+  display: flex; gap: 6px; flex: none; overflow-x: auto; scrollbar-width: none; background: var(--panel);
+  padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + var(--safe-bottom, env(safe-area-inset-bottom))) max(8px, env(safe-area-inset-left));
+}
+#bar::-webkit-scrollbar { display: none; }
+#bar button { flex: none; }
+.gap { flex: none; width: 6px; }
+
+#menu {
+  position: absolute; left: 8px; bottom: calc(66px + env(safe-area-inset-bottom)); width: min(340px, calc(100% - 16px));
+  max-height: calc(100% - 82px); overflow-y: auto; display: grid; gap: 12px; padding: 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+}
+#menu h2 { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+#menu label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+#menu select, #menu textarea { font-size: 16px; color: var(--text); }
+#help { font-size: 14px; color: var(--muted); }
+#help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+#help dt { color: var(--text); }
+#help dd { margin: 0; }
+
+/* 16px stops iOS from zooming in when the field gets focus */
+#kb { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; resize: none; font-size: 16px; pointer-events: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .touch-only { display: none; }
+  #bar { justify-content: center; padding-top: 4px; padding-bottom: 4px; }
+  #bar button { min-height: 30px; font-size: 14px; }
+  #menu { bottom: 48px; }
+}

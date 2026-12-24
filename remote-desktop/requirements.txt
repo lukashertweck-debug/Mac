@@ -1,0 +1,5 @@
+aiohttp>=3.10,<4
+mss>=10.2,<11
+Pillow>=10
+pynput>=1.8,<2
+qrcode>=8,<9
